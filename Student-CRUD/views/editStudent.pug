@@ -1,0 +1,22 @@
+extends layout
+
+block content
+  .form-container
+
+    h1 Edit Student
+
+    form(action=`/edit/${student.id}?_method=PUT`, method='POST')
+
+      .form-group
+        label Name
+        input(type='text', name='name', value=student.name required)
+
+      .form-group
+        label Course
+        input(type='text', name='course', value=student.course required)
+
+      .form-group
+        label Marks
+        input(type='number', name='marks', value=student.marks required)
+
+      button.submit-btn(type='submit') Update Student

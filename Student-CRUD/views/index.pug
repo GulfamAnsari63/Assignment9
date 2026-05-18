@@ -1,0 +1,30 @@
+extends layout
+
+block content
+  .container
+
+    h1 Student List
+
+    .top-bar
+      a.add-btn(href='/add') Add Student
+
+    table
+      tr
+        th ID
+        th Name
+        th Course
+        th Marks
+        th Actions
+
+      each student in students
+        tr
+          td= student.id
+          td= student.name
+          td= student.course
+          td= student.marks
+
+          td.actions
+            a.edit-btn(href=`/edit/${student.id}`) Edit
+
+            form(action=`/delete/${student.id}?_method=DELETE`, method='POST')
+              button.delete-btn(type='submit') Delete

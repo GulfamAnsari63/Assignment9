@@ -1,0 +1,22 @@
+extends layout
+
+block content
+  .form-container
+
+    h1 Add Student
+
+    form(action='/add', method='POST')
+
+      .form-group
+        label Name
+        input(type='text', name='name', required)
+
+      .form-group
+        label Course
+        input(type='text', name='course', required)
+
+      .form-group
+        label Marks
+        input(type='number', name='marks', required)
+
+      button.submit-btn(type='submit') Add Student
